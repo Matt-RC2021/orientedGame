@@ -2,7 +2,7 @@ ArrayList<tri> tris = new ArrayList<tri>();
 Center center;
 float speed = 2;
 float boost = 0;       // acceleration factor, grows with each hit
-boolean hitNow = false;
+boolean hit = false;
 
 void setup(){
   size(500, 500);
@@ -18,14 +18,14 @@ void draw(){
 
   for (int i = tris.size() - 1; i >= 0; i--){
     tri t = tris.get(i);
-    t.update();
+    t.movement();
     t.display();
     if (t.offScreen()){
       tris.remove(i);
     }
   }
 
-  center.update(hitNow);
+  center.update(hit);
   center.display();
   hitNow = false;
 }
