@@ -3,7 +3,7 @@ class tri {
   float r;
 
   tri(PVector target, float speed, float boost){
-  r = random(10, 15);
+  r = 13;
   position = new PVector(random(width), random(0, target.y - 50));
 
   // fall speed is "speed"; sideways speed keeps the path pointed at the target
