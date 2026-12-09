@@ -2,7 +2,7 @@ ArrayList<tri> tris = new ArrayList<tri>();
 ArrayList<square> squares = new ArrayList<square>();
 ArrayList<circle> circles = new ArrayList<circle>();
 Center center;
-float speed = 0.40;
+float speed = 0.50;
 float boost = 0;       // acceleration factor, grows with each hit
 boolean hit = false;
 int hitsTaken = 0;
