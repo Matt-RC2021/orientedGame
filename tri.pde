@@ -1,6 +1,8 @@
 class tri {
   PVector position, velocity, acceleration;
   float r;
+  boolean count = false;
+  int exchange = 0;
 
   tri(PVector target, float speed, float boost){
   r = 13;
@@ -30,9 +32,10 @@ boolean atTarget(PVector target){
              position.x - r, position.y + r,
              position.x + r, position.y + r);
   }
-
-  boolean offScreen(){
-    return position.x < 0 || position.x > width || position.y > height;
+  boolean offScreen() {
+    return position.x - r <= 0 ||
+         position.x + r >= width ||
+         position.y - r <= 0 ||
+         position.y + r >= height;
   }
-
 }
