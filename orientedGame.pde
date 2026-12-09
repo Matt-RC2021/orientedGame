@@ -5,6 +5,9 @@ Center center;
 float speed = 0.40;
 float boost = 0;       // acceleration factor, grows with each hit
 boolean hit = false;
+int hitsTaken = 0;
+String[] health = {"100%"};
+boolean restart = false;
 
 void setup(){
   size(400, 400);
@@ -13,7 +16,16 @@ void setup(){
 
 void draw(){
   background(0);
-
+  
+  if (restart == true){
+  background(0);
+  fill(255);
+  text("HP", 160, 20);
+  textSize(25);
+  text(health[hitsTaken], 170, 45);
+  }
+  
+  else {
   if (frameCount % 100 == 0){
     tris.add(new tri(center.position, speed, boost));
     squares.add(new square(center.position, speed, boost));
@@ -49,6 +61,7 @@ void draw(){
   center.update(hit);
   center.reaction();
   hit = false;
+  }
 }
 
 void keyPressed(){
@@ -77,6 +90,10 @@ void keyPressed(){
       hit = true;
       boost += 0.0005;   // the "speeds up on a condition" rule
     }
+  }
+  
+  if (key == 'r'){
+    restart = true;
   }
   
 }
