@@ -29,7 +29,7 @@ boolean atTarget(PVector target){
     rect( position.x, position.y, r, r);
   }
 
-  boolean limiter(){
+  boolean limiter(){                                                         //verifies if shape reaches the edge
     return position.x < 0 || position.x > width || position.y > height;
   }
 

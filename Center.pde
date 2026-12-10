@@ -11,7 +11,7 @@ class Center {
 
   void update(boolean hit){
     if (hit){
-      c = color(0, 255, 0);    // flash green on a hit
+      c = color(0, 255, 0);    // flash green on a hit, only for a second
     } else {
       c = color(255);
     }

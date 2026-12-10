@@ -2,7 +2,6 @@ class tri {
   PVector position, velocity, acceleration;
   float r;
   boolean count = false;
-  int exchange = 0;
 
   tri(PVector target, float speed, float boost){
   r = 13;
@@ -17,7 +16,7 @@ class tri {
 }
 
 boolean atTarget(PVector target){
-  return dist(position.x, position.y, target.x, target.y) < 15;
+  return dist(position.x, position.y, target.x, target.y) < 15;          //gets the distance between it and the target for it's initial direction
 }
 
   void movement(){
